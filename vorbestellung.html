@@ -16,6 +16,8 @@
   .sub{color:var(--muted);margin:0 0 16px}
   .preview{overflow:hidden;aspect-ratio:1/1;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#ececE8;transition:background .25s}
   .preview svg{width:80%;height:auto}
+  .price{margin:0 0 4px;font-size:14px;color:var(--muted)}
+  .price strong{font-size:28px;color:var(--ink)}
   h2{font-size:15px;margin:20px 0 8px}
   .colors,.sizes{display:flex;flex-wrap:wrap;gap:8px}
   .color{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border:2px solid var(--line);border-radius:99px;background:#fff;cursor:pointer;font:inherit}
@@ -56,6 +58,7 @@
       <span class="badge" id="badge"></span>
       <h1 id="name"></h1>
       <p class="sub" id="desc"></p>
+      <div class="price"><strong id="price"></strong> <span>inkl. MwSt., zzgl. Versand</span></div>
       <h2>Farben</h2><div class="colors" id="colors"></div>
       <h2>Größen (US / EU)</h2><div class="sizes" id="sizes"></div>
       <h2>Merkmale</h2><ul class="features" id="features"></ul>
@@ -82,6 +85,7 @@
 /* ============ HIER ANPASSEN ============ */
 const PRODUCT = {
   badge: "Vorbestellung",
+  price: "69,90 €",
   name: "Elegante Damenpumps mit Stiletto-Absatz und Spitze",
   desc: "Hochwertige, elegante Damenpumps mit sexy Stiletto-Absatz, Spitzenobermaterial, wasserdichtem Design und Gummifußbett, zum Hineinschlüpfen – für Sommerhochzeiten und Pole-Dance.",
   colors: [               // Name, Hex-Farbe, optional Foto
@@ -114,6 +118,7 @@ let color = PRODUCT.colors[0], size = null;
 $("badge").textContent = PRODUCT.badge;
 $("name").textContent = PRODUCT.name;
 $("desc").textContent = PRODUCT.desc;
+$("price").textContent = PRODUCT.price;
 document.title = "Vorbestellung – " + PRODUCT.name;
 PRODUCT.features.forEach(f => { const li=document.createElement("li"); li.textContent=f; $("features").appendChild(li); });
 
