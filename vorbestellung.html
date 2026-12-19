@@ -14,7 +14,7 @@
   .badge{display:inline-block;background:#fff3cd;color:#7a5b00;font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px}
   h1{margin:10px 0 4px;font-size:28px;line-height:1.2}
   .sub{color:var(--muted);margin:0 0 16px}
-  .preview{aspect-ratio:1/1;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#ececE8;transition:background .25s}
+  .preview{overflow:hidden;aspect-ratio:1/1;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#ececE8;transition:background .25s}
   .preview svg{width:80%;height:auto}
   h2{font-size:15px;margin:20px 0 8px}
   .colors,.sizes{display:flex;flex-wrap:wrap;gap:8px}
@@ -46,9 +46,10 @@
 <div class="wrap">
   <div class="grid">
     <div>
-      <div class="preview" id="preview" aria-hidden="true">
+      <div class="preview" id="preview">
+        <img id="photo" alt="" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:12px">
         <!-- Platzhalter-Schuh: Zum Ersetzen durch echtes Produktfoto: <img src="schuh.jpg"> -->
-        <svg viewBox="0 0 300 180"><path id="shoeBody" d="M20 120c0-20 10-38 28-44l40-14c10-4 18-14 22-26l4-12 30 8c8 20 26 34 48 40l50 14c18 5 28 18 28 34v10H20z" fill="#111"/><rect x="20" y="140" width="268" height="16" rx="8" fill="#fff" stroke="#00000020"/></svg>
+        <svg id="shoeSvg" viewBox="0 0 300 180"><path id="shoeBody" d="M20 120c0-20 10-38 28-44l40-14c10-4 18-14 22-26l4-12 30 8c8 20 26 34 48 40l50 14c18 5 28 18 28 34v10H20z" fill="#111"/><rect x="20" y="140" width="268" height="16" rx="8" fill="#fff" stroke="#00000020"/></svg>
       </div>
     </div>
     <div>
@@ -56,7 +57,7 @@
       <h1 id="name"></h1>
       <p class="sub" id="desc"></p>
       <h2>Farben</h2><div class="colors" id="colors"></div>
-      <h2>Größen</h2><div class="sizes" id="sizes"></div>
+      <h2>Größen (US / EU)</h2><div class="sizes" id="sizes"></div>
       <h2>Merkmale</h2><ul class="features" id="features"></ul>
       <h2>Spezifikationen</h2><table class="specs" id="specs"></table>
     </div>
@@ -81,26 +82,43 @@
 /* ============ HIER ANPASSEN ============ */
 const PRODUCT = {
   badge: "Vorbestellung",
-  name: "Schuh-Modell (Name einsetzen)",
-  desc: "Kurzbeschreibung aus dem Alibaba-Angebot einsetzen.",
-  colors: [               // Name + Hex-Farbe
-    {name:"Schwarz", hex:"#111111"},
-    {name:"Weiß",    hex:"#f4f4f4"},
-    {name:"Grau",    hex:"#8d9096"},
-    {name:"Blau",    hex:"#2f5fb3"}
+  name: "Elegante Damenpumps mit Stiletto-Absatz und Spitze",
+  desc: "Hochwertige, elegante Damenpumps mit sexy Stiletto-Absatz, Spitzenobermaterial, wasserdichtem Design und Gummifußbett, zum Hineinschlüpfen – für Sommerhochzeiten und Pole-Dance.",
+  colors: [               // Name, Hex-Farbe, optional Foto
+    {name:"Schwarz", hex:"#111111", img:"images/schwarz.jpg"},
+    {name:"Rosa",    hex:"#f0cfc4"},
+    {name:"Weiß",    hex:"#f5f3ee"},
+    {name:"Rot",     hex:"#c8383a", img:"images/rot.jpg"},
+    {name:"Lila",    hex:"#c58f8e", img:"images/lila.jpg"},
+    {name:"Beige",   hex:"#d9c3a0"}
   ],
-  sizes: ["38","39","40","41","42","43","44","45"],
+  sizes: ["US4","US5 / EU 35","US6 / EU 36","US6,5 / EU 37","US7,5 / EU 38","US8,5 / EU 39","US9 / EU 40"],
   features: [
-    "Merkmal 1 (aus Alibaba übernehmen)",
-    "Merkmal 2",
-    "Merkmal 3"
+    "Geruchshemmend & desodorierend",
+    "Langlebig",
+    "Wasserdicht",
+    "Rutschfest",
+    "Schnelltrocknend",
+    "Leicht & leichtgewichtig",
+    "Steigende Höhe (Super hoher Absatz, 8 cm+)",
+    "Zum Hineinschlüpfen (Slip-on)"
   ],
   specs: {
-    "Material": "–",
-    "Obermaterial": "–",
-    "Sohle": "–",
-    "Verschluss": "–",
-    "Saison": "–"
+    "Modellnummer": "KSDS-1853-1",
+    "Art": "Brautschuhe",
+    "Obermaterial": "Spitze",
+    "Futter": "PU",
+    "Einlegesohle": "PU",
+    "Laufsohle": "Gummi",
+    "Absatzhöhe": "Super hoch (8 cm+)",
+    "Absatztyp": "Schmale Absätze (Stiletto)",
+    "Zehenstil": "Spitze Schuhspitze",
+    "Verschluss": "Slip-on",
+    "Muster": "Reine Farbe",
+    "Jahreszeit": "Frühling, Sommer, Herbst",
+    "Ursprung": "Fujian, China",
+    "Verpackung": "Einzelartikel, 28 × 18 × 12 cm",
+    "Gewicht pro Stück": "ca. 1,0 kg"
   }
 };
 // Wohin sollen die Anmeldungen gehen? Eine der Möglichkeiten eintragen:
@@ -138,6 +156,9 @@ function render(){
     $("sizes").appendChild(b);
   });
   $("shoeBody").setAttribute("fill", color.hex);
+  const ph=$("photo");
+  if(color.img){ph.src=color.img;ph.alt=PRODUCT.name+" in "+color.name;ph.style.display="block";$("shoeSvg").style.display="none";}
+  else{ph.style.display="none";$("shoeSvg").style.display="";}
   $("preview").style.background = (color.hex.toLowerCase()==="#111111") ? "#ddd" : "#ececE8";
   $("summary").textContent = "Auswahl: " + color.name + " · Größe " + (size || "– bitte wählen –");
 }
