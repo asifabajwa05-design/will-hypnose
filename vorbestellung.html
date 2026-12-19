@@ -59,7 +59,7 @@
       <h2>Farben</h2><div class="colors" id="colors"></div>
       <h2>Größen (US / EU)</h2><div class="sizes" id="sizes"></div>
       <h2>Merkmale</h2><ul class="features" id="features"></ul>
-      <h2>Spezifikationen</h2><table class="specs" id="specs"></table>
+      
     </div>
   </div>
 
@@ -99,24 +99,7 @@ const PRODUCT = {
     "Leicht & leichtgewichtig",
     "Steigende Höhe (Super hoher Absatz, 8 cm+)",
     "Zum Hineinschlüpfen (Slip-on)"
-  ],
-  specs: {
-    "Modellnummer": "KSDS-1853-1",
-    "Art": "Brautschuhe",
-    "Obermaterial": "Spitze",
-    "Futter": "PU",
-    "Einlegesohle": "PU",
-    "Laufsohle": "Gummi",
-    "Absatzhöhe": "Super hoch (8 cm+)",
-    "Absatztyp": "Schmale Absätze (Stiletto)",
-    "Zehenstil": "Spitze Schuhspitze",
-    "Verschluss": "Slip-on",
-    "Muster": "Reine Farbe",
-    "Jahreszeit": "Frühling, Sommer, Herbst",
-    "Ursprung": "Fujian, China",
-    "Verpackung": "Einzelartikel, 28 × 18 × 12 cm",
-    "Gewicht pro Stück": "ca. 1,0 kg"
-  }
+  ]
 };
 // Wohin sollen die Anmeldungen gehen? Eine der Möglichkeiten eintragen:
 // 1) Formspree/Getform o.ä.: "https://formspree.io/f/XXXXXXX"  (empfohlen, Mails landen bei dir)
@@ -133,7 +116,6 @@ $("name").textContent = PRODUCT.name;
 $("desc").textContent = PRODUCT.desc;
 document.title = "Vorbestellung – " + PRODUCT.name;
 PRODUCT.features.forEach(f => { const li=document.createElement("li"); li.textContent=f; $("features").appendChild(li); });
-Object.entries(PRODUCT.specs).forEach(([k,v]) => { const tr=document.createElement("tr"); tr.innerHTML="<td></td><td></td>"; tr.children[0].textContent=k; tr.children[1].textContent=v; $("specs").appendChild(tr); });
 
 function render(){
   $("colors").innerHTML = "";
